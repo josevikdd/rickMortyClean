@@ -14,6 +14,7 @@ class CharactersViewModel(
     private val getCharacters: GetCharactersUseCase
 ) : ViewModel() {
 
+    private var currentPage = 1
     private val _uiState = MutableStateFlow(CharactersUiState())
     val uiState = _uiState.asStateFlow()
 
@@ -30,6 +31,7 @@ class CharactersViewModel(
             when (val result = getCharacters(page)) {
 
                 is AppResult.Success -> {
+                    currentPage = page
                     _uiState.update {
                         it.copy(
                             items = result.data,
@@ -55,5 +57,28 @@ class CharactersViewModel(
         AppError.NOT_FOUND -> "No encontrado"
         AppError.SERVER -> "Error del servidor"
         AppError.UNKNOWN -> "Ha ocurrido un error"
+    }
+
+    fun loadNextPage() {
+        val nextPage = currentPage + 1
+
+        viewModelScope.launch {
+            when (val result = getCharacters(nextPage)) {
+
+                is AppResult.Success -> {
+                    currentPage = nextPage
+
+                    _uiState.update { state ->
+                        state.copy(
+                            items = state.items + result.data
+                        )
+                    }
+                }
+
+                is AppResult.Error -> {
+                    // Mantener la lista actual
+                }
+            }
+        }
     }
 }

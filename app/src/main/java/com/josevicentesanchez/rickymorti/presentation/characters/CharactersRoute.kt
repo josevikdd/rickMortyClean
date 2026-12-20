@@ -24,6 +24,7 @@ fun CharactersRoute() {
 
     CharactersScreen(
         uiState = uiState,
-        onRetry = { viewModel.loadCharacters() }
+        onRetry = { viewModel.loadCharacters() },
+        onNextPage = viewModel::loadNextPage
     )
 }

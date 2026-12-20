@@ -11,7 +11,8 @@ import androidx.compose.runtime.Composable
 @Composable
 fun CharactersScreen(
     uiState: CharactersUiState,
-    onRetry: () -> Unit
+    onRetry: () -> Unit,
+    onNextPage: () -> Unit
 ) {
     when {
         uiState.isLoading -> {
@@ -34,6 +35,11 @@ fun CharactersScreen(
                     Text(
                         text = "${character.name} · ${character.species}"
                     )
+                }
+                item {
+                    Button(onClick = onNextPage) {
+                        Text("Cargar más personajes")
+                    }
                 }
             }
         }
