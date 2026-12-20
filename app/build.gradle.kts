@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.josevicentesanchez.rickymorti"
+    namespace = "com.josevicentesanchez.rickmortyclean"
     compileSdk {
         version = release(37)
     }
